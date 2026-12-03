@@ -1,10 +1,10 @@
 [
   {
     "featured": true,
-    "title": "TEST",
+    "title": "The Dictionary",
     "author": "Dan Page",
     "genre": "Horror",
-    "description": "[Add a short introduction to the book of the week and what the group will discuss.]",
+    "description": "A riveting read full of words",
     "date": "2026-12-03",
     "cover": "uploads/Dan Head.jpg",
     "year": 2026,
