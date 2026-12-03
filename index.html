@@ -11,21 +11,22 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="The Book Club home">THE BOOK CLUB<span>.</span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#about">Our story</a>
-      <a href="#reading">The reading list</a>
-      <a href="#resources">Book links</a>
-      <a href="#gatherings">Gatherings</a>
-      <a href="#gallery">Moments</a>
-      <a href="members.html">Members</a>
-      <a href="#contact" class="nav-contact">Get in touch <span>↗</span></a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#home" aria-label="The Book Club home">THE BOOK CLUB<span>.</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainTabs">☰</button>
+    <nav class="main-nav tab-nav" id="mainTabs" aria-label="Main navigation" role="tablist">
+      <button class="tab-button is-active" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">Home</button>
+      <button class="tab-button" type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-tab="about">Our story</button>
+      <button class="tab-button" type="button" role="tab" id="tab-reading" aria-controls="panel-reading" aria-selected="false" data-tab="reading">Reading list</button>
+      <button class="tab-button" type="button" role="tab" id="tab-resources" aria-controls="panel-resources" aria-selected="false" data-tab="resources">Book links</button>
+      <button class="tab-button" type="button" role="tab" id="tab-gatherings" aria-controls="panel-gatherings" aria-selected="false" data-tab="gatherings">Gatherings</button>
+      <button class="tab-button" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" data-tab="gallery">Moments</button>
+      <button class="tab-button" type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-tab="contact">Contact</button>
+      <a class="tab-button tab-members" href="members.html">Members ↗</a>
     </nav>
   </header>
-
   <main id="top">
+    <div class="tab-panel is-active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
     <section class="hero section-wrap">
       <div class="hero-copy">
         <p class="eyebrow">A little space for book lovers</p>
@@ -40,7 +41,8 @@
       </div>
       <div class="hero-note">READ · DISCUSS · REPEAT</div>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
     <section class="about section-wrap" id="about">
       <div class="section-label"><span>01</span> OUR STORY</div>
       <div class="about-grid">
@@ -60,7 +62,8 @@
       </div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" hidden>
     <section class="reading section-wrap" id="reading">
       <div class="section-label"><span>02</span> THE BOOKSHELF</div>
       <div class="section-heading">
@@ -105,7 +108,8 @@
       </div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>
     <section class="resources section-wrap" id="resources">
       <div class="section-label"><span>03</span> USEFUL BOOK LINKS</div>
       <div class="section-heading">
@@ -141,7 +145,8 @@
       <p class="resources-footnote">Book links are provided as a convenience. Availability and prices are set by each library or retailer.</p>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-gatherings" role="tabpanel" aria-labelledby="tab-gatherings" hidden>
     <section class="gatherings section-wrap" id="gatherings">
       <div class="section-label"><span>04</span> THE CALENDAR</div>
       <div class="section-heading">
@@ -151,7 +156,8 @@
       <div class="event-list" id="gatheringsList"><p class="archive-note">Loading gatherings...</p></div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" hidden>
     <section class="gallery section-wrap" id="gallery">
       <div class="section-label"><span>05</span> BETWEEN THE PAGES</div>
       <div class="section-heading">
@@ -165,7 +171,8 @@
       </div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
-
+    </div>
+    <div class="tab-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
     <section class="contact" id="contact">
       <div class="contact-inner">
         <p class="eyebrow">THERE'S ALWAYS ROOM FOR ONE MORE</p>
@@ -176,6 +183,7 @@
         <a class="back-to-top back-to-top-light" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -190,16 +198,64 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
+const tabButtons = [...document.querySelectorAll('.tab-button[data-tab]')];
+function activateTab(name, updateHash = true) {
+  const button = tabButtons.find(item => item.dataset.tab === name) || tabButtons[0];
+  const selected = button.dataset.tab;
+  tabButtons.forEach(item => {
+    const active = item === button;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    const active = panel.id === `panel-${selected}`;
+    panel.hidden = !active;
+    panel.classList.toggle('is-active', active);
+  });
+  nav.classList.remove('is-open');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Open navigation');
+  if (updateHash && location.hash !== `#${selected}`) history.replaceState(null, '', `#${selected}`);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+tabButtons.forEach((button, index) => {
+  button.tabIndex = button.classList.contains('is-active') ? 0 : -1;
+  button.addEventListener('click', () => activateTab(button.dataset.tab));
+  button.addEventListener('keydown', event => {
+    if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabButtons.length;
+    if (event.key === 'ArrowLeft') next = (index - 1 + tabButtons.length) % tabButtons.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabButtons.length - 1;
+    tabButtons[next].focus();
+    activateTab(tabButtons[next].dataset.tab);
+  });
+});
 toggle.addEventListener('click', () => {
   const open = nav.classList.toggle('is-open');
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 });
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.setAttribute('aria-label', 'Open navigation');
-}));
+// Keep internal links working across tabs, including links to gatherings and archive entries.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const hash = decodeURIComponent(link.getAttribute('href').slice(1));
+  if (!hash || hash === 'top') { activateTab('home'); return; }
+  const target = document.getElementById(hash);
+  if (!target) return;
+  const panel = target.closest('.tab-panel');
+  if (panel) {
+    event.preventDefault();
+    activateTab(panel.id.replace('panel-', ''), false);
+    requestAnimationFrame(() => target.scrollIntoView({behavior:'smooth',block:'start'}));
+  }
+});
+const initialTab = location.hash.slice(1);
+if (tabButtons.some(button => button.dataset.tab === initialTab)) activateTab(initialTab, false);
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
