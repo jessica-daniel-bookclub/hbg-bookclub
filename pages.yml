@@ -1,0 +1,132 @@
+media:
+  input: uploads
+  output: uploads
+
+content:
+  - name: reading_list
+    label: Reading list
+    type: file
+    path: data/books.json
+    format: json
+    list: true
+    operations: false
+    fields:
+      - name: featured
+        label: Book of the Week
+        type: boolean
+        default: false
+        description: Turn this on for the book featured at the top of the website. Only one book should be featured.
+      - name: title
+        label: Book title
+        type: string
+        required: true
+      - name: author
+        label: Author
+        type: string
+      - name: genre
+        label: Genre
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: date
+        label: Date added
+        type: date
+      - name: cover
+        label: Book cover
+        type: image
+      - name: year
+        label: Archive year
+        type: number
+      - name: month
+        label: Display month
+        type: string
+        description: Example: December 2026
+      - name: meetingId
+        label: Related gathering ID
+        type: string
+        description: Optional. Use an event ID such as event-one to link the book to a gathering.
+
+  - name: gatherings
+    label: Gatherings
+    type: file
+    path: data/gatherings.json
+    format: json
+    list: true
+    operations: false
+    fields:
+      - name: id
+        label: Event ID
+        type: string
+        required: true
+        description: Keep IDs unique, for example event-four.
+      - name: category
+        label: Event category
+        type: string
+        description: Example: NEXT BOOK CLUB MEETING or SPECIAL GATHERING
+      - name: title
+        label: Event title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: date
+        label: Date
+        type: date
+      - name: time
+        label: Time
+        type: string
+      - name: venue
+        label: Venue / location
+        type: string
+      - name: bookTitle
+        label: Associated book
+        type: string
+
+
+  - name: photo_gallery
+    label: Photo gallery
+    type: file
+    path: data/gallery.json
+    format: json
+    list: true
+    operations: false
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: caption
+        label: Caption
+        type: string
+      - name: alt
+        label: Accessibility description
+        type: string
+        description: Describe what is visible in the photo for visitors using screen readers.
+
+  - name: page_photos
+    label: Page photos
+    type: file
+    path: data/page-photos.json
+    format: json
+    list: true
+    operations: false
+    fields:
+      - name: slot
+        label: Page location
+        type: string
+        required: true
+        description: Use hero for the Home photo or about for the Our Story photo. Keep these values unchanged.
+      - name: title
+        label: Photo name
+        type: string
+        required: true
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: alt
+        label: Accessibility description
+        type: string
+        description: Describe what is visible for visitors using screen readers.
