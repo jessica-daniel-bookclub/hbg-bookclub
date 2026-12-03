@@ -1,3 +1,4 @@
+
 media:
   input: uploads
   output: uploads
@@ -15,7 +16,7 @@ content:
         label: Book of the Week
         type: boolean
         default: false
-        description: Turn this on for the book featured at the top of the website. Only one book should be featured.
+        description: "Turn this on for the book featured at the top of the website. Only one book should be featured."
       - name: title
         label: Book title
         type: string
@@ -41,11 +42,11 @@ content:
       - name: month
         label: Display month
         type: string
-        description: Example: December 2026
+        description: "Example: December 2026"
       - name: meetingId
         label: Related gathering ID
         type: string
-        description: Optional. Use an event ID such as event-one to link the book to a gathering.
+        description: "Optional. Use an event ID such as event-one to link the book to a gathering."
 
   - name: gatherings
     label: Gatherings
@@ -59,11 +60,11 @@ content:
         label: Event ID
         type: string
         required: true
-        description: Keep IDs unique, for example event-four.
+        description: "Keep IDs unique, for example event-four."
       - name: category
         label: Event category
         type: string
-        description: Example: NEXT BOOK CLUB MEETING or SPECIAL GATHERING
+        description: "Example: NEXT BOOK CLUB MEETING or SPECIAL GATHERING"
       - name: title
         label: Event title
         type: string
@@ -84,7 +85,6 @@ content:
         label: Associated book
         type: string
 
-
   - name: photo_gallery
     label: Photo gallery
     type: file
@@ -103,7 +103,7 @@ content:
       - name: alt
         label: Accessibility description
         type: string
-        description: Describe what is visible in the photo for visitors using screen readers.
+        description: "Describe what is visible in the photo for visitors using screen readers."
 
   - name: page_photos
     label: Page photos
@@ -117,7 +117,7 @@ content:
         label: Page location
         type: string
         required: true
-        description: Use hero for the Home photo or about for the Our Story photo. Keep these values unchanged.
+        description: "Use hero for the Home photo or about for the Our Story photo. Keep these values unchanged."
       - name: title
         label: Photo name
         type: string
@@ -129,4 +129,4 @@ content:
       - name: alt
         label: Accessibility description
         type: string
-        description: Describe what is visible for visitors using screen readers.
+        description: "Describe what is visible for visitors using screen readers."
