@@ -6,6 +6,7 @@
     "genre": "Horror",
     "description": "[Add a short introduction to the book of the week and what the group will discuss.]",
     "date": "2026-12-03",
+    "cover": "uploads/Dan Head.jpg",
     "year": 2026,
     "month": "December 2026",
     "meetingId": "event-one"
