@@ -1,12 +1,12 @@
 [
   {
     "id": "event-one",
-    "category": "NEXT BOOK CLUB MEETING",
-    "title": "[A night of good conversation]",
-    "description": "[Add a short description of the next meeting or event.]",
-    "date": "2026-12-15",
+    "category": "NEXT BOOK CLUB MEETING!",
+    "title": "A night of good conversation, cheese, wine.... and books",
+    "description": "Test gathering",
+    "date": "2026-12-23",
     "time": "[Time]",
-    "venue": "[Venue / Location]",
-    "bookTitle": "[Book title]"
+    "venue": "118 Graham Street",
+    "bookTitle": "The Dictionary"
   }
 ]
