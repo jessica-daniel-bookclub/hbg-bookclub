@@ -2,13 +2,13 @@
   {
     "slot": "hero",
     "title": "Cosy Reading Space",
-    "image": "uploads/IMG_0458.jpeg",
+    "image": "uploads/Place_Holder.jpg",
     "alt": "A welcoming reading space"
   },
   {
     "slot": "about",
     "title": "Our Story photo",
-    "image": "uploads/IMG_0458.jpeg",
+    "image": "uploads/Place_Holder.jpg",
     "alt": "Members of the book club together"
   }
 ]
