@@ -1,6 +1,6 @@
 [
   {
-    "featured": true,
+    "featured": false,
     "title": "[Book title goes here]",
     "author": "[Author name]",
     "genre": "[Genre]",
