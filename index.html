@@ -34,10 +34,10 @@
         <p class="intro">A gathering place for curious minds, thoughtful conversations and the simple pleasure of getting lost in a good book.</p>
         <a class="text-link" href="#about">Discover the club <span>↓</span></a>
       </div>
-      <div class="image-placeholder hero-image" role="img" aria-label="Placeholder for a welcoming reading or book still-life photograph">
+      <div class="image-placeholder hero-image page-photo" id="heroPagePhoto" role="img" aria-label="Books and a welcoming reading space">
         <span class="placeholder-mark">✳</span>
         <span>HERO PHOTOGRAPH</span>
-        <small>Replace with a wide image of books, coffee and a favourite reading spot</small>
+        <small>Upload or replace this photo in Pages CMS → Page photos</small>
       </div>
       <div class="hero-note">READ · DISCUSS · REPEAT</div>
     </section>
@@ -55,10 +55,10 @@
           <p>[Share a little about the club's personality — relaxed, curious, welcoming, adventurous, or a mix of everything.]</p>
         </div>
       </div>
-      <div class="image-placeholder about-image" role="img" aria-label="Placeholder for book club or reading group photograph">
+      <div class="image-placeholder about-image page-photo" id="aboutPagePhoto" role="img" aria-label="Members of the book club together">
         <span class="placeholder-mark">✳</span>
         <span>CLUB PHOTOGRAPH</span>
-        <small>A candid image of your group, bookshelves or a shared reading space</small>
+        <small>Upload or replace this photo in Pages CMS → Page photos</small>
       </div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
@@ -164,10 +164,8 @@
         <h2>Little moments,<br><em>lasting stories.</em></h2>
         <p>A few snapshots from our book club life.</p>
       </div>
-      <div class="gallery-grid">
-        <div class="image-placeholder gallery-tall"><span class="placeholder-mark">✳</span><span>PHOTO 01</span><small>Books and coffee</small></div>
-        <div class="image-placeholder gallery-wide"><span class="placeholder-mark">✳</span><span>PHOTO 02</span><small>A gathering around the table</small></div>
-        <div class="image-placeholder gallery-small"><span class="placeholder-mark">✳</span><span>PHOTO 03</span><small>Favourite details</small></div>
+      <div class="gallery-grid" id="photoGallery" aria-live="polite">
+        <p class="gallery-empty">Add photos to the Photo gallery collection in Pages CMS.</p>
       </div>
       <a class="back-to-top" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
     </section>
@@ -340,6 +338,23 @@ function renderGatherings(items) {
   }).join('') || '<p class="archive-note">No gatherings have been added yet.</p>';
 }
 
+function renderGallery(items) {
+  const target = document.getElementById('photoGallery');
+  if (!Array.isArray(items) || items.length === 0) {
+    target.innerHTML = '<p class="gallery-empty">Photos from our book club will appear here soon.</p>';
+    return;
+  }
+  const layouts = ['gallery-tall', 'gallery-wide', 'gallery-small'];
+  target.innerHTML = items.filter(item => item && item.image).map((item, index) => {
+    const caption = item.caption || '';
+    const alt = item.alt || caption || 'Book club photograph';
+    return `<figure class="gallery-photo ${layouts[index % layouts.length]}">
+      <img src="${esc(item.image)}" alt="${esc(alt)}" loading="lazy">
+      ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}
+    </figure>`;
+  }).join('') || '<p class="gallery-empty">Photos from our book club will appear here soon.</p>';
+}
+
 function setupArchiveFilters() {
   const search = document.getElementById('bookSearch');
   const noResults = document.getElementById('noBookResults');
@@ -372,12 +387,31 @@ function setupArchiveFilters() {
   applyFilters();
 }
 
+function renderPagePhotos(items) {
+  const slots = {
+    hero: document.getElementById('heroPagePhoto'),
+    about: document.getElementById('aboutPagePhoto')
+  };
+  (Array.isArray(items) ? items : []).forEach(item => {
+    const target = slots[item && item.slot];
+    if (!target || !item.image) return;
+    target.style.backgroundImage = `url("${encodeURI(item.image).replace(/"/g, '%22')}")`;
+    target.classList.add('has-photo');
+    target.setAttribute('aria-label', item.alt || item.title || 'Book club photograph');
+    target.innerHTML = '';
+  });
+}
+
 Promise.all([
   fetch('data/books.json').then(r => { if (!r.ok) throw new Error('Could not load books'); return r.json(); }),
-  fetch('data/gatherings.json').then(r => { if (!r.ok) throw new Error('Could not load gatherings'); return r.json(); })
-]).then(([books, events]) => {
+  fetch('data/gatherings.json').then(r => { if (!r.ok) throw new Error('Could not load gatherings'); return r.json(); }),
+  fetch('data/gallery.json').then(r => { if (!r.ok) throw new Error('Could not load photo gallery'); return r.json(); }),
+  fetch('data/page-photos.json').then(r => { if (!r.ok) throw new Error('Could not load page photos'); return r.json(); })
+]).then(([books, events, photos, pagePhotos]) => {
   renderBooks(books);
   renderGatherings(events);
+  renderGallery(photos);
+  renderPagePhotos(pagePhotos);
 }).catch(error => {
   console.error(error);
   document.getElementById('featuredBookDetails').innerHTML = '<p>Reading list could not be loaded. Please refresh the page.</p>';
