@@ -38,6 +38,7 @@
     "description": "A modern day love story",
     "date": "2026-12-03",
     "year": 2026,
-    "month": "December 2026"
+    "month": "December 2026",
+    "meetingId": "event-three"
   }
 ]
