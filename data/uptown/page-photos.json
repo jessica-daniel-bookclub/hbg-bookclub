@@ -1,0 +1,14 @@
+[
+  {
+    "slot": "hero",
+    "title": "Home page hero photo",
+    "image": "",
+    "alt": "Books and a welcoming reading space"
+  },
+  {
+    "slot": "about",
+    "title": "Our Story photo",
+    "image": "",
+    "alt": "Members of the book club together"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "event-one",
+    "category": "NEXT BOOK CLUB MEETING",
+    "title": "[A night of good conversation]",
+    "description": "[Add a short description of the next meeting or event.]",
+    "date": "2026-12-15",
+    "time": "[Time]",
+    "venue": "[Venue / Location]",
+    "bookTitle": "[Book title]"
+  },
+  {
+    "id": "event-two",
+    "category": "SPECIAL GATHERING",
+    "title": "[Author evening / Book swap]",
+    "description": "[Add details about another upcoming event or activity.]",
+    "date": "2027-01-15",
+    "time": "[Time]",
+    "venue": "[Venue / Location]",
+    "bookTitle": "[Another book title]"
+  },
+  {
+    "id": "event-three",
+    "category": "PAST DISCUSSION",
+    "title": "[A memorable discussion]",
+    "description": "[Add a short note about this past gathering.]",
+    "date": "2025-03-20",
+    "time": "[Time]",
+    "venue": "[Venue / Location]",
+    "bookTitle": "[Book title]"
+  }
+]
