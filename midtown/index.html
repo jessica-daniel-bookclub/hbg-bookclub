@@ -23,7 +23,6 @@
       <button class="tab-button" type="button" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" data-tab="gallery">Moments</button>
       <button class="tab-button" type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" data-tab="contact">Contact</button>
       <button class="tab-button" type="button" role="tab" id="tab-resources" aria-controls="panel-resources" aria-selected="false" data-tab="resources">Book links</button>
-      <a class="tab-button tab-members" href="../members.html?chapter=midtown">Members ↗</a>
     </nav>
   </header>
   <main id="top">
@@ -187,7 +186,7 @@
   <footer class="site-footer">
     <a class="wordmark" href="#top">HARRISBURG BOOK CLUB<span>.</span></a>
     <p>Good books. Great company.</p>
-    <div class="footer-links"><a href="../index.html">All chapters</a><a href="#about">Our story</a><a href="#reading">Reading list</a><a href="../members.html?chapter=midtown">Members</a><a href="#contact">Contact</a></div>
+    <div class="footer-links"><a href="../index.html">All chapters</a><a href="#about">Our story</a><a href="#reading">Reading list</a><a href="#contact">Contact</a></div>
     <small>© <span id="year"></span> Harrisburg Book Club. Made for readers.</small>
   </footer>
 
@@ -410,12 +409,15 @@ function renderPagePhotos(items) {
 }
 
 async function loadPageCopy() {
-  const pages = ['home','story','reading','gatherings','moments','contact','book-links'];
+  const pages = ['home','story','reading','gatherings','moments','contact'];
   const records = await Promise.all(pages.map(async page => {
     const response = await fetch(`../data/midtown/page-${page}.json`);
     if (!response.ok) throw new Error(`Could not load ${page} page text`);
     return [page, await response.json()];
   }));
+  const sharedLinksResponse = await fetch('../data/page-book-links.json');
+  if (!sharedLinksResponse.ok) throw new Error('Could not load shared book links');
+  records.push(['book-links', await sharedLinksResponse.json()]);
   const copy = Object.fromEntries(records);
   document.querySelectorAll('[data-copy]').forEach(element => {
     const [page, key] = element.dataset.copy.split('.');
