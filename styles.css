@@ -386,3 +386,8 @@ h2 { font-size: clamp(38px, 4.6vw, 58px); line-height: 1.18; letter-spacing: -.0
 
 /* Monthly featured selection uses the established weekly feature styling. */
 .monthly-book{background:#f8f6f0;border:1px solid var(--line);padding:28px;margin:0 auto 82px;max-width:1060px}.monthly-label{display:flex;align-items:center;gap:10px;color:var(--olive);font-size:10px;font-weight:700;letter-spacing:.18em;margin-bottom:25px}.monthly-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:9%;align-items:center}.monthly-cover{min-height:380px;max-width:285px;width:100%;margin:0 auto;background:#ded9ce;box-shadow:12px 14px 30px rgba(55,52,42,.08)}.monthly-details{max-width:520px}.monthly-details h3{font-size:clamp(36px,4vw,52px);line-height:1.12;margin:10px 0 4px}.monthly-details>p:not(.eyebrow):not(.book-author){color:#717268;font-size:13px;line-height:1.9;margin:24px 0}.monthly-meta{display:flex;gap:38px;margin:25px 0 30px}.monthly-meta span{display:flex;flex-direction:column;gap:3px;color:#929084;font-size:9px;letter-spacing:.14em}.monthly-meta strong{color:var(--ink);font-size:12px;font-weight:500;letter-spacing:0}@media(max-width:700px){.monthly-grid{grid-template-columns:1fr;gap:32px}.monthly-cover{min-height:320px}}
+
+/* Subtle shared Harrisburg Book Club logo */
+.logo-wordmark{display:flex;align-items:center;max-width:190px}
+.chapter-logo{width:170px;max-height:58px;object-fit:contain;opacity:.78}
+@media(max-width:760px){.logo-wordmark{max-width:145px}.chapter-logo{width:132px;max-height:46px}}
