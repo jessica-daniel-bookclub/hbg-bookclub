@@ -412,7 +412,7 @@ function renderPagePhotos(items) {
 async function loadPageCopy() {
   const pages = ['home','story','reading','gatherings','moments','contact','book-links'];
   const records = await Promise.all(pages.map(async page => {
-    const response = await fetch(`data/uptown/page-${page}.json`);
+    const response = await fetch(`../data/uptown/page-${page}.json`);
     if (!response.ok) throw new Error(`Could not load ${page} page text`);
     return [page, await response.json()];
   }));
@@ -439,10 +439,10 @@ async function loadPageCopy() {
 }
 
 Promise.all([
-  fetch('data/uptown/books.json').then(r => { if (!r.ok) throw new Error('Could not load books'); return r.json(); }),
-  fetch('data/uptown/gatherings.json').then(r => { if (!r.ok) throw new Error('Could not load gatherings'); return r.json(); }),
-  fetch('data/uptown/gallery.json').then(r => { if (!r.ok) throw new Error('Could not load photo gallery'); return r.json(); }),
-  fetch('data/uptown/page-photos.json').then(r => { if (!r.ok) throw new Error('Could not load page photos'); return r.json(); }),
+  fetch('../data/uptown/books.json').then(r => { if (!r.ok) throw new Error('Could not load books'); return r.json(); }),
+  fetch('../data/uptown/gatherings.json').then(r => { if (!r.ok) throw new Error('Could not load gatherings'); return r.json(); }),
+  fetch('../data/uptown/gallery.json').then(r => { if (!r.ok) throw new Error('Could not load photo gallery'); return r.json(); }),
+  fetch('../data/uptown/page-photos.json').then(r => { if (!r.ok) throw new Error('Could not load page photos'); return r.json(); }),
   loadPageCopy()
 ]).then(([books, events, photos, pagePhotos]) => {
   renderBooks(books);
