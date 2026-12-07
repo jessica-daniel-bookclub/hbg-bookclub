@@ -464,3 +464,34 @@ html,body{max-width:100%;overflow-x:hidden}
     justify-content:flex-start;gap:18px;padding:0 5vw;
   }
 }
+
+/* Fix: show the complete master logo, including the bottom of the wordmark */
+.site-header > .wordmark.logo-wordmark{
+  height:auto !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  align-self:center;
+}
+.site-header .chapter-logo{
+  display:block;
+  width:170px !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .site-header > .wordmark.logo-wordmark{
+    width:145px !important;
+    max-width:145px !important;
+    height:auto !important;
+    overflow:visible !important;
+    padding:10px 0 !important;
+  }
+  .site-header .chapter-logo{
+    width:145px !important;
+    max-width:145px !important;
+    height:auto !important;
+    max-height:none !important;
+  }
+}
