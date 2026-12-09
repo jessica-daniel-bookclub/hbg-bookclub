@@ -177,14 +177,12 @@
         <h2><span data-copy="contact.title_line_1">Turn the page</span><br><em data-copy="contact.title_line_2">with us.</em></h2>
         <p data-copy="contact.invitation">[Add a friendly invitation for visitors to get in touch, ask a question or find out about the next meeting.]</p>
                 <form class="chapter-contact-form" data-contact-form="uptown" novalidate>
-          <label for="contact-name-uptown">Name <span aria-hidden="true">*</span></label>
-          <input id="contact-name-uptown" name="name" type="text" autocomplete="name" required>
-          <label for="contact-email-uptown">Email address <span aria-hidden="true">*</span></label>
-          <input id="contact-email-uptown" name="email" type="email" autocomplete="email" required>
-          <label for="contact-subject-uptown">Subject</label>
-          <input id="contact-subject-uptown" name="subject" type="text">
-          <label for="contact-message-uptown">Message <span aria-hidden="true">*</span></label>
-          <textarea id="contact-message-uptown" name="message" rows="5" required></textarea>
+          <div class="form-field"><label for="contact-name-uptown">Name <span aria-hidden="true">*</span></label>
+            <input id="contact-name-uptown" name="name" type="text" autocomplete="name" required></div>
+          <div class="form-field"><label for="contact-email-uptown">Email address <span aria-hidden="true">*</span></label>
+            <input id="contact-email-uptown" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-field"><label for="contact-message-uptown">Message <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message-uptown" name="message" rows="5" required></textarea></div>
           <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="contact-button contact-submit" type="submit" disabled>Send message <span>↗</span></button>
           <p class="contact-form-status" role="status" aria-live="polite">Contact form is being configured.</p>

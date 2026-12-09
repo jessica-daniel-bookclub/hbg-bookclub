@@ -572,3 +572,41 @@ html,body{max-width:100%;overflow-x:hidden}
   margin-top:4px;
 }
 .chapter-contact-form .contact-form-status{margin:0}
+
+/* Contact sections use the same warm paper palette as the rest of the site */
+.contact{
+  background:var(--paper) !important;
+  color:var(--ink) !important;
+}
+.contact .eyebrow{color:var(--olive) !important}
+.contact h2{color:var(--ink) !important}
+.contact h2 em{color:var(--olive) !important}
+.contact-inner > p:not(.eyebrow):not(.contact-note){color:var(--muted) !important}
+.chapter-contact-form .form-field label{color:var(--ink) !important}
+.chapter-contact-form .form-field input,
+.chapter-contact-form .form-field textarea{
+  background:#fffefa !important;
+  color:var(--ink) !important;
+  border:1px solid var(--line) !important;
+}
+.chapter-contact-form .form-field input::placeholder,
+.chapter-contact-form .form-field textarea::placeholder{color:var(--muted)}
+.chapter-contact-form .form-field input:focus,
+.chapter-contact-form .form-field textarea:focus{
+  outline:2px solid var(--olive) !important;
+  outline-offset:2px;
+}
+.chapter-contact-form .contact-submit{
+  background:var(--olive) !important;
+  color:var(--paper) !important;
+  border:1px solid var(--olive) !important;
+}
+.chapter-contact-form .contact-submit:hover{
+  background:var(--ink) !important;
+  color:var(--paper) !important;
+}
+.chapter-contact-form .contact-form-status{color:var(--muted) !important}
+.contact .back-to-top-light{
+  color:var(--ink) !important;
+  border-color:var(--line) !important;
+}
