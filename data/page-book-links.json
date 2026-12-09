@@ -16,10 +16,10 @@
   "bookshop_link_label": "Explore bookshop",
   "bookshop_note": "Shop local",
   "online_eyebrow": "BUY ONLINE",
-  "online_title": "Online book stores",
-  "online_text": "[Add links to online retailers where members can purchase the current selection or browse for their next book.]",
-  "online_url": "#",
+  "online_title": "Amazon Books",
+  "online_text": "Not a last resort... and we'd love you to buy local. But there's always Amazon",
+  "online_url": "https://www.amazon.com/books",
   "online_link_label": "Browse online store",
-  "online_note": "Replace # with your preferred online store URL.",
+  "online_note": "If you must…",
   "footnote": "Book links are provided as a convenience. Availability and prices are set by each library or retailer."
 }
