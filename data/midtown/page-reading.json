@@ -1,0 +1,17 @@
+{
+  "section_label": "THE BOOKSHELF",
+  "title_line_1": "Stories worth",
+  "title_line_2": "sharing.",
+  "subtitle": "Our featured read, followed by a growing archive of books we've explored together.",
+  "weekly_label": "BOOK OF THE MONTH",
+  "featured_label": "FEATURED SELECTION",
+  "archive_eyebrow": "THE BACK CATALOGUE",
+  "archive_title": "Book archive.",
+  "search_placeholder": "Search titles, authors, dates…",
+  "all_books_label": "All books",
+  "no_results": "No books match that search. Try another title, author or date.",
+  "archive_note": "The reading list is maintained by the club organiser.",
+  "loading_text": "Loading this month's book...",
+  "empty_featured_title": "Coming soon",
+  "empty_featured_text": "Add a featured book in the CMS."
+}
