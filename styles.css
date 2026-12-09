@@ -495,3 +495,45 @@ html,body{max-width:100%;overflow-x:hidden}
     max-height:none !important;
   }
 }
+
+/* Chapter contact forms */
+.chapter-contact-form{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+  width:min(100%,520px);
+  margin:30px auto 0;
+  text-align:left;
+}
+.chapter-contact-form label{
+  color:#d5d7cd;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:7px;
+}
+.chapter-contact-form input:not([type="hidden"]),
+.chapter-contact-form textarea{
+  box-sizing:border-box;
+  width:100%;
+  border:1px solid rgba(215,220,204,.48);
+  border-radius:0;
+  background:rgba(255,255,255,.07);
+  color:#f5f2eb;
+  padding:12px 13px;
+  font:inherit;
+  font-size:13px;
+}
+.chapter-contact-form textarea{resize:vertical;min-height:125px}
+.chapter-contact-form input:focus,
+.chapter-contact-form textarea:focus{outline:2px solid #c8cbbb;outline-offset:2px}
+.chapter-contact-form .contact-submit{
+  justify-self:start;
+  margin-top:12px;
+  cursor:pointer;
+  background:transparent;
+  color:#f5f2eb;
+}
+.chapter-contact-form .contact-submit:disabled{opacity:.45;cursor:not-allowed}
+.contact-form-status{min-height:1.5em;margin:3px 0 0;color:#d5d7cd;font-size:12px}
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}

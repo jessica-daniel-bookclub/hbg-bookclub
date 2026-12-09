@@ -176,7 +176,19 @@
         <p class="eyebrow" data-copy="contact.eyebrow">THERE'S ALWAYS ROOM FOR ONE MORE</p>
         <h2><span data-copy="contact.title_line_1">Turn the page</span><br><em data-copy="contact.title_line_2">with us.</em></h2>
         <p data-copy="contact.invitation">[Add a friendly invitation for visitors to get in touch, ask a question or find out about the next meeting.]</p>
-        <a class="contact-button" id="contactEmail" href="mailto:jessicaanddaniel717@gmail.com"><span data-copy="contact.email">jessicaanddaniel717@gmail.com</span> <span>↗</span></a>
+                <form class="chapter-contact-form" data-contact-form="midtown" novalidate>
+          <label for="contact-name-midtown">Name <span aria-hidden="true">*</span></label>
+          <input id="contact-name-midtown" name="name" type="text" autocomplete="name" required>
+          <label for="contact-email-midtown">Email address <span aria-hidden="true">*</span></label>
+          <input id="contact-email-midtown" name="email" type="email" autocomplete="email" required>
+          <label for="contact-subject-midtown">Subject</label>
+          <input id="contact-subject-midtown" name="subject" type="text">
+          <label for="contact-message-midtown">Message <span aria-hidden="true">*</span></label>
+          <textarea id="contact-message-midtown" name="message" rows="5" required></textarea>
+          <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="contact-button contact-submit" type="submit" disabled>Send message <span>↗</span></button>
+          <p class="contact-form-status" role="status" aria-live="polite">Contact form is being configured.</p>
+        </form>
         <a class="back-to-top back-to-top-light" href="#top" aria-label="Return to top of page">↑ <span>Return to top</span></a>
       </div>
     </section>
@@ -193,6 +205,57 @@
   <script>
 
 document.getElementById('year').textContent = new Date().getFullYear();
+const chapterContactForm = document.querySelector('[data-contact-form]');
+if (chapterContactForm) {
+  const chapterName = chapterContactForm.dataset.contactForm;
+  const status = chapterContactForm.querySelector('.contact-form-status');
+  const submitButton = chapterContactForm.querySelector('button[type="submit"]');
+  fetch('../data/contact-forms.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Contact form settings could not be loaded.');
+      return response.json();
+    })
+    .then(settings => {
+      const formId = settings[chapterName];
+      if (!formId || formId.includes('REPLACE_')) {
+        status.textContent = 'Contact form setup is not complete yet.';
+        return;
+      }
+      chapterContactForm.dataset.endpoint = `https://formspree.io/f/${formId}`;
+      submitButton.disabled = false;
+      status.textContent = '';
+    })
+    .catch(() => {
+      status.textContent = 'The contact form is temporarily unavailable. Please try again later.';
+    });
+
+  chapterContactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!chapterContactForm.reportValidity()) return;
+    const endpoint = chapterContactForm.dataset.endpoint;
+    if (!endpoint) {
+      status.textContent = 'Contact form setup is not complete yet.';
+      return;
+    }
+    submitButton.disabled = true;
+    status.textContent = 'Sending message…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(chapterContactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      chapterContactForm.reset();
+      status.textContent = 'Thank you. Your message has been sent.';
+    } catch (error) {
+      status.textContent = 'Your message could not be sent. Please try again shortly.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 const tabButtons = [...document.querySelectorAll('.tab-button[data-tab]')];
@@ -435,8 +498,6 @@ async function loadPageCopy() {
     const [page, key] = element.dataset.copyAlt.split('.');
     if (copy[page] && copy[page][key] !== undefined) element.setAttribute('aria-label', copy[page][key]);
   });
-  const email = copy.contact.email;
-  if (email) document.getElementById('contactEmail').href = `mailto:${email}`;
   window.pageCopy = copy;
 }
 
