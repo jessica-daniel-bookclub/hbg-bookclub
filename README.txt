@@ -13,7 +13,7 @@ EDITING CONTENT WITH PAGES CMS
 3. Open https://app.pagescms.org and sign in with GitHub.
 4. Install/authorize the Pages CMS GitHub App for the repository.
 5. Open the repository in Pages CMS. It reads .pages.yml automatically.
-6. Open Reading list, Gatherings, Photo gallery or Page photos, edit entries, then Save.
+6. Open Overall Home Page — Harrisburg Book Club to edit the shared landing page. Open the chapter-prefixed Reading list, Gatherings, Photo gallery or Page photos collections to edit each chapter, then Save.
 7. Each save commits the updated JSON file to GitHub. The deployment workflow publishes the change.
 
 GITHUB PAGES SETUP
@@ -56,3 +56,45 @@ FILES
 - uploads/: book covers and uploaded images
 - .pages.yml: Pages CMS editing configuration
 - .github/workflows/pages.yml: automatic GitHub Pages deployment
+
+
+HARRISBURG BOOK CLUB — TWO CHAPTER STRUCTURE
+
+The site now has a shared Harrisburg Book Club landing page and two independent chapter sites:
+- /midtown/ — Midtown Chapter
+- /uptown/ — Uptown Chapter
+
+Each chapter has its own data directory under data/midtown/ or data/uptown/. Each directory contains its own books.json, gatherings.json, gallery.json, page-photos.json and page copy JSON files. Changes to one chapter’s books, calendar, gallery or page text do not change the other chapter.
+
+The featured selection is a BOOK OF THE MONTH. In Pages CMS, choose the chapter-prefixed collections (Midtown — ... or Uptown — ...). Book cover, gallery and page photos are stored in the shared uploads media library; keep Midtown images in uploads/midtown/ and Uptown images in uploads/uptown/ so they remain organised by chapter.
+
+The existing visual design and navigation are retained within both chapter sites.
+
+
+OVERALL HARRISBURG BOOK CLUB HOMEPAGE
+- The shared landing page at index.html loads its editable copy from data/overall-home.json.
+- In Pages CMS, open “Overall Home Page — Harrisburg Book Club” to edit the banner note, welcome text, headline, introduction, Midtown and Uptown card text, and footer.
+- The chapter card destinations remain fixed to midtown/index.html and uptown/index.html so editing the labels does not break navigation.
+
+SHARED BOOK LINKS
+- Book links are shared by Midtown and Uptown.
+- Edit the single Pages CMS collection “Shared — Book links”.
+- The shared content is stored in data/page-book-links.json and appears identically in both chapters.
+
+MEMBERS SECTION
+- Members navigation and footer links have been removed from both chapters.
+- The old members.html page has been removed.
+
+LOGO
+- Shared logo asset: assets/harrisburg-book-club-logo.png
+- A small, muted version appears in the shared homepage header and in both chapter headers.
+- The logo uses the Capitol, Harrisburg skyline, bridge and open book line drawing; botanical decoration has been removed.
+
+CONTACT FORMS (FORMSPREE)
+- Midtown and Uptown now have separate contact forms.
+- Create two forms in Formspree and configure each form's recipient email in Formspree.
+- Copy each Formspree form ID into data/contact-forms.json:
+  - midtown: Midtown Formspree ID
+  - uptown: Uptown Formspree ID
+- The email addresses have been removed from the public contact page JSON and Pages CMS fields.
+- The submit buttons remain disabled until the relevant Formspree ID is added.

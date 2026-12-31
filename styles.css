@@ -610,3 +610,16 @@ html,body{max-width:100%;overflow-x:hidden}
   color:var(--ink) !important;
   border-color:var(--line) !important;
 }
+
+/* Midtown chapter temporarily unavailable on the public website */
+.chapter-card-disabled{
+  cursor:default;
+  opacity:.68;
+}
+.chapter-card-disabled:hover{
+  transform:none !important;
+}
+.chapter-card-disabled .chapter-coming-soon{
+  text-decoration:none;
+  opacity:.85;
+}
